@@ -25,31 +25,6 @@ A REST API for creating and managing short links, built with **Go**, **Gorilla M
 - bcrypt (`golang.org/x/crypto`)
 - godotenv
 
-## Project structure
-
-```text
-.
-├── database/
-│   └── db.go
-├── handlers/
-│   └── handlers.go
-├── middleware/
-│   └── auth.go
-├── models/
-│   └── models.go
-├── utils/
-│   ├── password.go
-│   └── password_test.go
-├── handlers/
-│   └── handlers_test.go
-├── middleware/
-│   └── auth_test.go
-├── .env.example
-├── .gitignore
-├── go.mod
-├── go.sum
-└── main.go
-```
 
 ## Prerequisites
 
@@ -99,21 +74,6 @@ go run .
 ```
 
 The API listens on `http://localhost:8080` by default. GORM creates or updates the required tables at startup.
-
-## API reference
-
-All request and response bodies use JSON unless noted.
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/` | No | Health check |
-| `POST` | `/register` | No | Create an account |
-| `POST` | `/login` | No | Log in and receive a JWT |
-| `POST` | `/api/v1/urls` | Yes | Create a short URL |
-| `GET` | `/api/v1/urls` | Yes | List your URLs |
-| `DELETE` | `/api/v1/urls/{id}` | Yes | Delete one of your URLs |
-| `POST` | `/api/v1/logout` | Yes | Logout acknowledgement |
-| `GET` | `/{code}` | No | Redirect to the original URL |
 
 ### Register
 
@@ -181,20 +141,6 @@ curl -i http://localhost:8080/SHORT_CODE
 
 The service responds with an HTTP redirect to the original URL.
 
-## Configuration reference
-
-| Variable | Purpose |
-|---|---|
-| `DB_HOST` | PostgreSQL host |
-| `DB_USER` | PostgreSQL username |
-| `DB_PASSWORD` | PostgreSQL password |
-| `DB_PORT` | PostgreSQL port (usually `5432`) |
-| `DB_NAME` | Database name |
-| `SSL_MODE` | PostgreSQL SSL mode |
-| `JWT_SECRET` | Secret used to sign JWTs (minimum 32 characters) |
-| `BASE_URL` | Public base URL used when constructing short links |
-| `PORT` | HTTP server port (default `8080`) |
-
 ## Security notes
 
 - Passwords are stored as bcrypt hashes, not plain text.
@@ -205,13 +151,6 @@ The service responds with an HTTP redirect to the original URL.
 - JWT logout is client-side in this implementation: clients must discard their token. Server-side token revocation is not implemented.
 - This project is a learning/demo API and has not been independently security-audited.
 
-## Tests
-
-Run the Go test suite with:
-
-```bash
-go test ./...
-```
 
 Unit tests are included for password hashing, JWT creation and parsing, and short-code generation. Database-backed integration tests for registration, login, URL creation, ownership checks, expiry, click tracking, and redirects should be added before relying on this service in production.
 
@@ -225,11 +164,3 @@ Unit tests are included for password hashing, JWT creation and parsing, and shor
 - Add Docker Compose for local PostgreSQL and application setup.
 - Add API request examples or an OpenAPI specification.
 
-## License
-
-No licence has been selected yet. Add a `LICENSE` file if you intend to publish this project under an open-source licence.
-
-## Author
-
-**Your Name**  
-GitHub: [@YOUR-USERNAME](https://github.com/YOUR-USERNAME)
